@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Communication Chat</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f0f0f0;
+    transition:0.3s;
+}
+
+.dark-mode{
+    background:#121212;
+    color:white;
+}
+
+.dark-mode .chat-container{
+    background:#1e1e1e;
+}
+
+.top-bar{
+    text-align:center;
+    padding:15px;
+}
+
+.chat-container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+#chatInput{
+    width:100%;
+    height:120px;
+    font-size:28px;
+    padding:10px;
+    margin-bottom:20px;
+}
+
+/* Suggestions */
+#suggestions button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+    background:#2196F3;
+    color:white;
+    cursor:pointer;
+}
+
+#suggestions button:hover{
+    background:#0b7dda;
+}
+
+/* Keyboard */
+.keyboard{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.keyboard button{
+    padding:25px;
+    font-size:28px;
+    font-weight:bold;
+    border:none;
+    border-radius:12px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+}
+
+/* Emoji Section */
+.emoji-row{
+    margin-bottom:20px;
+}
+
+.emoji-row button{
+    font-size:28px;
+    padding:15px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* Special Buttons */
+.special-row button{
+    padding:18px 30px;
+    font-size:20px;
+    margin:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<h1>💬 Chat Communication</h1>
+
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button onclick="openFullscreen()">🖥 Full Screen</button>
+
+</div>
+
+<div class="chat-container">
+
+<textarea id="chatInput" placeholder="Type message here..."></textarea>
+
+<div id="suggestions"></div>
+
+<!-- EMOJIS -->
+<div class="emoji-row">
+
+<button onclick="addEmoji('😀')">😀</button>
+<button onclick="addEmoji('😂')">😂</button>
+<button onclick="addEmoji('😍')">😍</button>
+<button onclick="addEmoji('😢')">😢</button>
+<button onclick="addEmoji('😡')">😡</button>
+<button onclick="addEmoji('👍')">👍</button>
+<button onclick="addEmoji('🙏')">🙏</button>
+<button onclick="addEmoji('❤️')">❤️</button>
+
+</div>
+
+<!-- KEYBOARD -->
+<div class="keyboard" id="keyboard"></div>
+
+<!-- SPECIAL BUTTONS -->
+<div class="special-row">
+
+<button onclick="addSpace()">␣ Space</button>
+<button onclick="deleteLetter()">⌫ Delete</button>
+<button onclick="clearMessage()">🧹 Clear</button>
+<button onclick="speakMessage()">🔊 Speak</button>
+<button onclick="window.location.href='index.html'">⬅ Back</button>
+
+</div>
+
+</div>
+
+<script>
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const keyboard = document.getElementById("keyboard");
+const chatInput = document.getElementById("chatInput");
+
+/* Alphabet Keyboard */
+letters.forEach(letter => {
+
+    let btn = document.createElement("button");
+    btn.innerText = letter;
+
+    btn.onclick = () =>{
+        chatInput.value += letter;
+        showSuggestions();
+    }
+
+    keyboard.appendChild(btn);
+
+});
+
+
+/* Add Emoji */
+function addEmoji(emoji){
+    chatInput.value += emoji;
+}
+
+
+/* Space */
+function addSpace(){
+    chatInput.value += " ";
+    showSuggestions();
+}
+
+
+/* Delete */
+function deleteLetter(){
+    chatInput.value = chatInput.value.slice(0,-1);
+    showSuggestions();
+}
+
+
+/* Clear */
+function clearMessage(){
+    chatInput.value="";
+    document.getElementById("suggestions").innerHTML="";
+}
+
+
+/* Speak */
+function speakMessage(){
+
+    let text = chatInput.value;
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+
+    speechSynthesis.speak(speech);
+
+}
+
+
+/* Word List */
+const wordList = [
+"hello","hi","how","help","happy","house",
+"home","hungry","have","here",
+"yes","you","your",
+"thank","thanks","thankyou",
+"please","good","morning","night"
+];
+
+
+/* Suggestions */
+chatInput.addEventListener("input", showSuggestions);
+
+function showSuggestions(){
+
+    let text = chatInput.value.toLowerCase();
+    let words = text.split(" ");
+    let lastWord = words[words.length - 1];
+
+    let suggestionsDiv = document.getElementById("suggestions");
+    suggestionsDiv.innerHTML = "";
+
+    if(lastWord.length === 0) return;
+
+    let matches = wordList.filter(word =>
+        word.startsWith(lastWord)
+    );
+
+    matches.slice(0,5).forEach(word => {
+
+        let btn = document.createElement("button");
+        btn.innerText = word;
+
+        btn.onclick = function(){
+
+            words[words.length-1] = word;
+            chatInput.value = words.join(" ") + " ";
+
+            suggestionsDiv.innerHTML = "";
+        }
+
+        suggestionsDiv.appendChild(btn);
+
+    });
+
+}
+
+
+/* Dark Mode */
+function toggleDarkMode(){
+    document.body.classList.toggle("dark-mode");
+}
+
+
+/* Full Screen */
+function openFullscreen(){
+
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen();
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```

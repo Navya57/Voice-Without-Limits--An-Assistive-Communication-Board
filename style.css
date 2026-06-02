@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.status-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    color: #00ff88;
+    padding: 10px 20px;
+    font-weight: 600;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.top-bar {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.top-bar h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+select, button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.9);
+    color: #333;
+}
+
+select:hover, button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.message-box {
+    background: rgba(255,255,255,0.95);
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(20px);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    border: 4px solid transparent;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.card img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+}
+
+.card p {
+    padding: 15px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+body.dark-mode .message-box {
+    background: rgba(52,73,94,0.95);
+    color: #ecf0f1;
+}
+
+body.dark-mode .card {
+    background: rgba(52,73,94,0.95);
+}
+
+body.dark-mode .top-bar h1 {
+    color: #ecf0f1;
+}
+
+body.dark-mode select, body.dark-mode button {
+    background: rgba(52,73,94,0.9);
+    color: #ecf0f1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .board {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 0 15px;
+    }
+    .message-box {
+        font-size: 1.2rem;
+        padding: 20px;
+        margin: 15px 20px;
+    }
+    .top-bar h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* ADD THIS TO YOUR style.css */
+.card img {
+    width: 100% !important;
+    height: 60% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.card p {
+    position: relative !important;
+    z-index: 2 !important;
+    background: rgba(255,255,255,0.9) !important;
+    margin: 0 !important;
+    padding: 12px 8px !important;
+    font-size: 0.95rem !important;
+    border-radius: 0 0 15px 15px !important;
+}
+
+.card {
+    display: flex !important;
+    flex-direction: column !important;
+}
+/* Speaking animation */
+.card.speaking {
+    border-color: #ff6b6b;
+    animation: pulse 0.5s infinite alternate;
+}
+
+.card.active {
+    border-color: #4ecdc4;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}

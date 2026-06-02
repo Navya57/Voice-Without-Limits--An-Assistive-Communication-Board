@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assistive Communication Board</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="status-bar">
+    <span id="statusText">✅ System Active</span>
+</div>
+
+<div class="top-bar">
+    <h1>"Voice Without Limits"</h1>
+    
+    <div class="controls">
+        <select id="languageSelect">
+            <option value="en">🇺🇸 English</option>
+            <option value="hi">🇮🇳 Hindi</option>
+        </select>
+        <button onclick="window.location.href='chat.html'">💬 Chat</button>
+        <button id="darkToggle">🌙 Dark Mode</button>
+        <button id="fullscreenBtn">⛶ Fullscreen</button>
+    </div>
+</div>
+<div class="board">
+    <div class="card">
+        <img src="food.jpg" alt="Food">
+        <p>I am hungry</p>
+    </div>
+    <div class="card">
+        <img src="water.jpg" alt="Water">
+        <p>I need water</p>
+    </div>
+    <div class="card">
+        <img src="emergency.jpg" alt="Emergency">
+        <p>Emergency help</p>
+    </div>
+    <div class="card">
+        <img src="bath.jpg" alt="Bath">
+        <p>I need to take a bath</p>
+    </div>
+    <div class="card">
+        <img src="callfamily.jpg" alt="Family">
+        <p>I want to talk to my family</p>
+    </div>
+    <div class="card">
+        <img src="medicine.jpg" alt="Medicine">
+        <p>I need my medicine</p>
+    </div>
+    <div class="card">
+        <img src="sleep.jpg" alt="Sleep">
+        <p>I am sleepy</p>
+    </div>
+    <div class="card">
+        <img src="washroom.jpg" alt="Washroom">
+        <p>I need to use the washroom</p>
+    </div>
+    <div class="card">
+        <img src="clothes.jpg" alt="Clothes">
+        <p>I need to change my clothes</p>
+    </div>
+    <script src="script.js"></script>
+</div>
